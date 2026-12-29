@@ -1,0 +1,4 @@
+Revenue = SUM(sales_clean[Revenue])
+Orders = DISTINCTCOUNT(sales_clean[Invoice])
+Customers = DISTINCTCOUNT(sales_clean[CustomerID])
+Avg Order Value = DIVIDE([Revenue], [Orders])
