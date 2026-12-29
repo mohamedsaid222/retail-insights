@@ -8,3 +8,20 @@ SELECT Country, ROUND(SUM(Revenue)) revenue, ROUND(100.0*SUM(Revenue)/(SELECT SU
 FROM sales GROUP BY Country ORDER BY revenue DESC LIMIT 5;
 -- 4. Top 5 products
 SELECT StockCode, MAX(Description) product, ROUND(SUM(Revenue)) revenue FROM sales GROUP BY StockCode ORDER BY revenue DESC LIMIT 5;
+
+-- 5. Customer Performance Analysis
+SELECT
+    CustomerID,
+    COUNT(DISTINCT Invoice) AS Orders,
+    ROUND(SUM(Revenue), 2) AS Customer_Revenue,
+    ROUND(
+        SUM(Revenue) * 1.0 /
+        COUNT(DISTINCT Invoice), 2
+    ) AS Average_Order_Value,
+    MIN(InvoiceDate) AS First_Purchase,
+    MAX(InvoiceDate) AS Last_Purchase
+FROM sales
+WHERE CustomerID IS NOT NULL
+GROUP BY CustomerID
+ORDER BY Customer_Revenue DESC
+LIMIT 20;
