@@ -38,6 +38,13 @@ An end-to-end sales and customer analytics project using Python, SQL, Excel, and
 4. **Customer Segmentation:** Calculated Recency, Frequency, and Monetary metrics to analyze customer behavior.
 5. **Reporting & Visualization:** Created Excel and Power BI reports, along with an interactive web dashboard.
 
+
+## Power BI Dashboard
+
+Three pages (Overview, Countries, Customers). Report file: [retail.pbix](powerbi/retail.pbix)
+
+![Power BI dashboard](powerbi/overview.PNG)
+
 ## Run Locally
 
 ```bash
