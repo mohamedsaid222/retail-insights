@@ -1,42 +1,76 @@
 # Retail Insights: Online Retail II Analysis
 
-Sales and customer analysis of a UK online retailer using Python, SQL and Excel, with an interactive web dashboard (`index.html`).
+An end-to-end sales and customer analytics project using Python, SQL, Excel, and Power BI, supported by an interactive web dashboard.
 
-**Live dashboard:** https://mohamedsaid222.github.io/retail-insights/
+**Live Dashboard:** [View Interactive Dashboard](https://mohamedsaid222.github.io/retail-insights/)
 
-## Business questions
+**GitHub Repository:** [View Source Code](https://github.com/mohamedsaid222/retail-insights)
+
+## Business Questions
+
 1. How did revenue and invoice volume change over time?
-2. Which countries and products contribute most?
-3. How are identified customers split across RFM segments?
+2. Which countries and products contribute most to total revenue?
+3. How are identified customers distributed across customer segments?
+4. Which customers generate the highest revenue, and how frequently do they purchase?
 
-## Results
-- 1,067,371 raw rows, 1,003,214 sales rows after cleaning.
-- The United Kingdom is 85.5% of revenue.
-- Revenue grew about 2.5% between Dec 2009-Nov 2010 and Dec 2010-Nov 2011.
-- Champions bring 68.9% of identified-customer revenue.
+## Key Results
 
-## Run
-    pip install -r requirements.txt
-    python get_data.py
-    python clean_data.py
-    python run_sql.py
-    python rfm.py
-    python build_excel.py
+- Processed 1,067,371 raw rows into 1,003,214 sales records after cleaning.
+- The United Kingdom accounts for 85.5% of total revenue.
+- Revenue increased by approximately 2.5% between the comparable periods Dec 2009–Nov 2010 and Dec 2010–Nov 2011.
+- Identified customers generated £17.07M in revenue, representing 86.9% of total revenue.
+- Champions account for 68.9% of identified-customer revenue.
+- Analyzed 5,852 identified customers using customer segmentation and purchasing behavior.
 
-## Cleaning assumptions
+## Tools & Technologies
+
+- **Python:** Data cleaning, transformation, and RFM analysis (Pandas).
+- **SQL:** Business analysis and customer performance queries (SQLite).
+- **Excel:** Summary reporting and charts (OpenPyXL).
+- **Power BI:** Interactive reporting and visualization.
+- **HTML, CSS & JavaScript:** Interactive web dashboard.
+
+## Project Workflow
+
+1. **Data Extraction:** Downloaded the Online Retail II dataset.
+2. **Data Cleaning:** Removed duplicates, excluded cancellations, and filtered invalid sales records.
+3. **Exploratory & Business Analysis:** Analyzed revenue trends, countries, products, and customer performance using SQL.
+4. **Customer Segmentation:** Calculated Recency, Frequency, and Monetary metrics to analyze customer behavior.
+5. **Reporting & Visualization:** Created Excel and Power BI reports, along with an interactive web dashboard.
+
+## Run Locally
+
+```bash
+pip install -r requirements.txt
+
+python get_data.py
+python clean_data.py
+python run_sql.py
+python rfm.py
+python build_excel.py
+```
+
+## Cleaning Assumptions
+
 - Exact duplicate rows are removed.
-- Only stock codes starting with five digits are kept.
-- Cancellations (invoice starts with C) are excluded from sales, and sales need positive quantity and price.
-- Revenue = Quantity x Price (GBP).
+- Only stock codes starting with five digits are retained.
+- Cancellations (invoices starting with `C`) are excluded.
+- Sales records must have positive quantities and prices.
+- Revenue is calculated as `Quantity × Price` (GBP).
 
-## Limitations
-- No cost data, so this is revenue analysis, not profit.
-- December 2011 is incomplete (ends on the 9th).
-- 22.6% of sales rows have no CustomerID and are left out of RFM.
+## Limitations & Considerations
 
-## Status
-The Power BI report is planned; see `powerbi/`.
+- **Revenue vs. Profit:** The dataset does not include product costs or operating expenses. Therefore, this project analyzes revenue, not gross or net profit.
+- **Incomplete Period:** December 2011 is incomplete, with data ending on December 9. It is excluded from the comparable 12-month revenue growth analysis.
+- **Missing Customer IDs:** 22.6% of sales records have no CustomerID. These records account for approximately £2.57M (13.1%) of total revenue and are excluded from customer segmentation.
+- **RFM Segmentation:** Customer segments are assigned using Recency and Frequency scores. Monetary value is used to evaluate the revenue contribution of each segment rather than determine segment membership.
 
-## Data
-Chen, D. (2012). Online Retail II. UCI Machine Learning Repository, CC BY 4.0. https://doi.org/10.24432/C5CG6D
-Downloaded via the allanvc/onlineretail2 GitHub mirror, which states non-commercial use.
+## Project Status
+
+Completed: Python analysis pipeline, SQL queries, Excel reporting, Power BI report, and interactive web dashboard.
+
+## Data Source
+
+Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. [https://doi.org/10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D).
+
+The dataset was downloaded through the [allanvc/onlineretail2 GitHub mirror](https://github.com/allanvc/onlineretail2). Refer to the original dataset terms and the mirror's stated usage restrictions when redistributing the data.
