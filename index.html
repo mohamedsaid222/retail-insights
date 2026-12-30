@@ -163,7 +163,6 @@
         display: block;
         font-size: 1.45rem;
         color: var(--a);
-        direction: ltr;
         text-align: start;
       }
       .bar {
@@ -645,7 +644,7 @@
           [X[L].avg, "£" + (o ? Math.round(r / o) : 0).toLocaleString("en")],
           [X[L].top, o ? D.m[idx[vals.indexOf(Math.max(...vals))]] : "—"],
         ]
-          .map((k) => `<div class="card">${k[0]}<b>${k[1]}</b></div>`)
+          .map((k) => `<div class="card">${k[0]}<b><bdi>${k[1]}</bdi></b></div>`)
           .join("");
         const t = $("trend");
         t.innerHTML = "";
@@ -676,6 +675,11 @@
           C,
           (n) => setC(n === C ? all : n),
         );
+        const rest = total - Object.keys(D.c).slice(1).reduce((a, k) => a + sum(D.c[k].r), 0);
+        $("countries").insertAdjacentHTML(
+          "beforeend",
+          `<div class="row"><span><bdi>${X[L].other}</bdi><bdi>${fmt(rest, "r")} (${((100 * rest) / total).toFixed(1)}%)</bdi></span></div>`,
+        );
         rows($("products"), d.p, null, null);
       }
 
@@ -692,7 +696,7 @@
           share: "حصة الدول من الإيراد",
           trend: "الاتجاه الشهري",
           note: "اضغط على أي عمود. ديسمبر 2011 غير مكتمل (لحد يوم 9).",
-          countries: "أعلى الدول (كل الفترة)",
+          countries: "أعلى 10 دول (كل الفترة)",
           products: "أعلى 5 منتجات (كل الفترة)",
           rfm: "شرائح العملاء (RFM)",
           rfmn: "كل الدول وكل الفترة، للعملاء اللي ليهم CustomerID بس.",
@@ -718,7 +722,7 @@
           share: "Revenue share by country",
           trend: "Monthly trend",
           note: "Tap any bar. December 2011 is incomplete (up to the 9th).",
-          countries: "Top countries (all time)",
+          countries: "Top 10 countries (all time)",
           products: "Top 5 products (all time)",
           rfm: "Customer segments (RFM)",
           rfmn: "All countries and dates, only customers with a CustomerID.",
@@ -825,7 +829,7 @@
           [x.inv, sum(D.c[all].o).toLocaleString("en")],
           ["UK", ((100 * l[0][1]) / tot).toFixed(1) + "%"],
         ]
-          .map((k) => `<div class="card">${k[0]}<b>${k[1]}</b></div>`)
+          .map((k) => `<div class="card">${k[0]}<b><bdi>${k[1]}</bdi></b></div>`)
           .join("");
       }
       function segs() {

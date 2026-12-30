@@ -11,5 +11,13 @@ def seg(x):
     if x.R>=4: return 'Recent'
     return 'Lost' if x.R<=2 else 'Needs attention'
 r['Segment']=r.apply(seg,axis=1); r.to_csv('data/rfm.csv')
-t=r.groupby('Segment').agg(Customers=('R','size'),Revenue=('Monetary','sum'))
-t['Revenue %']=(100*t.Revenue/t.Revenue.sum()).round(1); print(t.sort_values('Revenue',ascending=False))
+t = r.groupby('Segment').agg(
+    Customers=('R', 'size'),
+    Revenue=('Monetary', 'sum'),
+    MedianRecency=('Recency', 'median'),
+    MedianFrequency=('Frequency', 'median'),
+)
+
+t['Revenue %'] = (100 * t['Revenue'] / t['Revenue'].sum()).round(1)
+
+print(t.sort_values('Revenue', ascending=False))
