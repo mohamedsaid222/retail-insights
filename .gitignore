@@ -1,2 +1,6 @@
-data/*
-!data/.gitkeep
+__pycache__/
+.venv/
+*.py[cod]
+data/raw.csv
+data/raw.rda
+data/processed/
