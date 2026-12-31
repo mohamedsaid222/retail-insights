@@ -1,27 +1,10 @@
--- 1. Revenue by month
-SELECT Month, ROUND(SUM(Revenue)) revenue, COUNT(DISTINCT Invoice) orders FROM sales GROUP BY Month;
--- 2. Comparable 12-month periods (December 2011 is incomplete)
-SELECT CASE WHEN Month<'2010-12' THEN 'Dec09-Nov10' ELSE 'Dec10-Nov11' END period, ROUND(SUM(Revenue)) revenue
-FROM sales WHERE Month<'2011-12' GROUP BY period;
--- 3. Top 5 countries and their share
-SELECT Country, ROUND(SUM(Revenue)) revenue, ROUND(100.0*SUM(Revenue)/(SELECT SUM(Revenue) FROM sales),1) share
-FROM sales GROUP BY Country ORDER BY revenue DESC LIMIT 5;
--- 4. Top 5 products
-SELECT StockCode, MAX(Description) product, ROUND(SUM(Revenue)) revenue FROM sales GROUP BY StockCode ORDER BY revenue DESC LIMIT 5;
-
--- 5. Customer Performance Analysis
-SELECT
-    CustomerID,
-    COUNT(DISTINCT Invoice) AS Orders,
-    ROUND(SUM(Revenue), 2) AS Customer_Revenue,
-    ROUND(
-        SUM(Revenue) * 1.0 /
-        COUNT(DISTINCT Invoice), 2
-    ) AS Average_Order_Value,
-    MIN(InvoiceDate) AS First_Purchase,
-    MAX(InvoiceDate) AS Last_Purchase
-FROM sales
-WHERE CustomerID IS NOT NULL
-GROUP BY CustomerID
-ORDER BY Customer_Revenue DESC
-LIMIT 20;
+-- Primary basis: Gross Sales. Tables: sales, returns, return_allocations_inferred, rfm_gross.
+SELECT Month,ROUND(SUM(GrossSales),2) AS GrossSales,COUNT(DISTINCT Invoice) AS Invoices FROM sales GROUP BY Month ORDER BY Month;
+WITH periods AS (SELECT CASE WHEN Month<'2010-12' THEN 'Dec09-Nov10' ELSE 'Dec10-Nov11' END AS Period,SUM(GrossSales) AS GrossSales FROM sales WHERE Month>='2009-12' AND Month<'2011-12' GROUP BY Period) SELECT Period,ROUND(GrossSales,2) AS GrossSales FROM periods;
+SELECT Country,ROUND(SUM(GrossSales),2) AS GrossSales,ROUND(100.0*SUM(GrossSales)/(SELECT SUM(GrossSales) FROM sales),2) AS SharePct FROM sales GROUP BY Country ORDER BY GrossSales DESC;
+SELECT StockCode,ROUND(SUM(GrossSales),2) AS GrossSales FROM sales GROUP BY StockCode ORDER BY GrossSales DESC LIMIT 20;
+SELECT CustomerID,COUNT(DISTINCT Invoice) AS Invoices,ROUND(SUM(GrossSales),2) AS GrossSales,ROUND(SUM(GrossSales)/COUNT(DISTINCT Invoice),2) AS AverageInvoiceValue,MIN(InvoiceDate) AS FirstPurchase,MAX(InvoiceDate) AS LastPurchase FROM sales WHERE CustomerID IS NOT NULL GROUP BY CustomerID ORDER BY GrossSales DESC LIMIT 20;
+SELECT Segment,COUNT(*) AS Customers,ROUND(SUM(Monetary),2) AS GrossSales,ROUND(100.0*SUM(Monetary)/(SELECT SUM(Monetary) FROM rfm_gross),2) AS RevenueSharePct FROM rfm_gross GROUP BY Segment ORDER BY GrossSales DESC;
+SELECT ROUND(SUM(ReturnValue),2) AS TotalProductReturns,ROUND(SUM(AllocatedValue),2) AS AllocatedReturnsInferred,ROUND(SUM(UnallocatedValue),2) AS UnallocatedReturns FROM returns;
+SELECT SaleMonth,ROUND(SUM(Value),2) AS AllocatedReturnsBySaleMonth FROM return_allocations_inferred GROUP BY SaleMonth ORDER BY SaleMonth;
+SELECT strftime('%Y-%m',InvoiceDate) AS ReturnMonth,ROUND(SUM(UnallocatedValue),2) AS UnallocatedReturnsByReturnMonth FROM returns GROUP BY ReturnMonth ORDER BY ReturnMonth;
