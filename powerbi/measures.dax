@@ -1,4 +1,9 @@
-Revenue = SUM(sales_clean[Revenue])
-Orders = DISTINCTCOUNT(sales_clean[Invoice])
-Customers = DISTINCTCOUNT(sales_clean[CustomerID])
-Avg Order Value = DIVIDE([Revenue], [Orders])
+Gross Sales = SUM(sales_gross[GrossSales])
+Invoices = DISTINCTCOUNT(sales_gross[Invoice])
+Identified Customers = DISTINCTCOUNT(sales_gross[CustomerID])
+Average Invoice Value = DIVIDE([Gross Sales],[Invoices])
+Total Product Returns = SUM(returns_detail[ReturnValue])
+Allocated Returns (Inferred) = SUM(return_allocations_inferred[Value])
+Unallocated Returns = SUM(returns_detail[UnallocatedValue])
+Estimated Revenue after Allocated Returns = [Gross Sales] - [Allocated Returns (Inferred)]
+UK Gross Sales Share = DIVIDE(CALCULATE([Gross Sales],sales_gross[Country]="United Kingdom"),CALCULATE([Gross Sales],ALL(sales_gross[Country])))
