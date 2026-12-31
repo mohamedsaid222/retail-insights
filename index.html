@@ -290,7 +290,7 @@
         <span class="brand"><b>◆</b> Retail Insights</span>
         <nav>
           <a href="#home" data-t="home"></a><a href="#dashboard" data-t="dash"></a
-          ><a href="#customers" data-t="cust"></a><a href="#about" data-t="about"></a>
+          ><a href="#customers" data-t="cust"></a><a href="#returns" data-t="returns"></a><a href="#about" data-t="about"></a>
         </nav>
         <span class="tools"><button id="lang"></button><button id="theme"></button></span>
       </div>
@@ -336,6 +336,12 @@
           <p id="seg" aria-live="polite"></p>
         </section>
       </div>
+      <div class="page" id="p-returns">
+        <h1 data-t="returns"></h1>
+        <p data-t="returns_note"></p>
+        <div class="kpis" id="returns-kpis"></div>
+        <section class="card"><h2 data-t="return_classes"></h2><div id="return-classes"></div></section>
+      </div>
       <div class="page" id="p-about">
         <h1 data-t="about"></h1>
         <p data-t="faqn"></p>
@@ -348,224 +354,11 @@
         </p>
       </section>
     </main>
+    <script src="dashboard_data.js"></script>
     <script>
-      const D = {
-          m: [
-            "2009-12",
-            "2010-01",
-            "2010-02",
-            "2010-03",
-            "2010-04",
-            "2010-05",
-            "2010-06",
-            "2010-07",
-            "2010-08",
-            "2010-09",
-            "2010-10",
-            "2010-11",
-            "2010-12",
-            "2011-01",
-            "2011-02",
-            "2011-03",
-            "2011-04",
-            "2011-05",
-            "2011-06",
-            "2011-07",
-            "2011-08",
-            "2011-09",
-            "2011-10",
-            "2011-11",
-            "2011-12",
-          ],
-          c: {
-            "كل الدول": {
-              r: [
-                797738, 612271, 537894, 761666, 646233, 643474, 696439, 632984, 674037, 869224,
-                1094358, 1429553, 775572, 670362, 507783, 689708, 515355, 739914, 737559, 688145,
-                724197, 1028314, 1103311, 1452113, 614488,
-              ],
-              o: [
-                1666, 1049, 1189, 1647, 1435, 1484, 1612, 1507, 1402, 1789, 2244, 2719, 1550, 1081,
-                1093, 1440, 1235, 1668, 1525, 1452, 1339, 1818, 2005, 2751, 816,
-              ],
-              p: [
-                ["REGENCY CAKESTAND 3 TIER", 330590],
-                ["WHITE HANGING HEART T-LIGHT HOLDER", 257725],
-                ["JUMBO BAG RED WHITE SPOTTY", 180569],
-                ["PAPER CRAFT , LITTLE BIRDIE", 168470],
-                ["PARTY BUNTING", 148318],
-              ],
-            },
-            "United Kingdom": {
-              r: [
-                726699, 483070, 445991, 668360, 555378, 550992, 600534, 550292, 580124, 724886,
-                943866, 1245613, 705167, 545835, 417876, 571329, 465269, 618143, 605031, 577074,
-                578676, 876045, 911464, 1280859, 571277,
-              ],
-              o: [
-                1583, 980, 1090, 1524, 1328, 1381, 1497, 1402, 1304, 1627, 2062, 2505, 1440, 967,
-                990, 1302, 1148, 1518, 1379, 1317, 1195, 1631, 1789, 2481, 744,
-              ],
-              p: [
-                ["REGENCY CAKESTAND 3 TIER", 277783],
-                ["WHITE HANGING HEART T-LIGHT HOLDER", 237531],
-                ["PAPER CRAFT , LITTLE BIRDIE", 168470],
-                ["JUMBO BAG RED WHITE SPOTTY", 164083],
-                ["PARTY BUNTING", 139426],
-              ],
-            },
-            EIRE: {
-              r: [
-                18946, 58669, 20415, 21778, 23333, 18636, 22449, 34596, 25406, 35872, 42246, 30216,
-                9683, 21704, 12039, 18323, 7270, 17754, 20713, 42239, 18044, 42324, 23803, 29813,
-                7141,
-              ],
-              o: [
-                19, 13, 16, 24, 18, 18, 23, 27, 27, 32, 42, 40, 17, 7, 13, 21, 11, 22, 26, 27, 18,
-                37, 31, 42, 10,
-              ],
-              p: [
-                ["REGENCY CAKESTAND 3 TIER", 15497],
-                ["SET/5 RED SPOTTY LID GLASS BOWLS", 7746],
-                ["RETRO SPOT CAKE STAND", 6272],
-                ["WHITE HANGING HEART T-LIGHT HOLDER", 5631],
-                ["COOK WITH WINE METAL SIGN", 5543],
-              ],
-            },
-            Netherlands: {
-              r: [
-                15046, 29168, 17210, 24241, 6337, 22222, 24135, 5384, 24882, 44773, 16858, 35630,
-                8754, 26596, 22832, 22206, 2887, 28943, 26753, 11, 40328, 26832, 40379, 25640,
-                11728,
-              ],
-              o: [
-                6, 6, 8, 14, 9, 8, 8, 9, 10, 14, 10, 21, 3, 5, 5, 8, 3, 11, 11, 1, 7, 7, 14, 15, 3,
-              ],
-              p: [
-                ["ROUND SNACK BOXES SET OF4 WOODLAND", 13315],
-                ["WHITE HANGING HEART T-LIGHT HOLDER", 10932],
-                ["DOLLY GIRL LUNCH BOX", 10798],
-                ["SPACEBOY LUNCH BOX", 10696],
-                ["RABBIT NIGHT LIGHT", 9568],
-              ],
-            },
-            Germany: {
-              r: [
-                8768, 11261, 7971, 15347, 21667, 8100, 14373, 18227, 8982, 16161, 19381, 27669,
-                13244, 15297, 8825, 12863, 10995, 23502, 12094, 14743, 17637, 16549, 28413, 24195,
-                7024,
-              ],
-              o: [
-                17, 17, 26, 27, 30, 17, 26, 24, 22, 31, 34, 39, 29, 31, 19, 31, 22, 41, 24, 31, 37,
-                41, 56, 64, 17,
-              ],
-              p: [
-                ["REGENCY CAKESTAND 3 TIER", 13549],
-                ["ROUND SNACK BOXES ,SET4, WOODLAND", 7690],
-                ["ROUND SNACK BOXES ,SET 4, FRUITS", 4574],
-                ["RED TOADSTOOL LED NIGHT LIGHT", 2963],
-                ["GUMBALL COAT RACK", 2470],
-              ],
-            },
-            France: {
-              r: [
-                5874, 7316, 8073, 8008, 7145, 13299, 8440, 7267, 16285, 12315, 14395, 18182, 8530,
-                16174, 7688, 13685, 3899, 16166, 14962, 9171, 12631, 21898, 23994, 29154, 6539,
-              ],
-              o: [
-                13, 8, 16, 16, 11, 16, 21, 15, 10, 22, 28, 40, 20, 28, 21, 25, 12, 37, 31, 22, 27,
-                45, 33, 64, 17,
-              ],
-              p: [
-                ["RABBIT NIGHT LIGHT", 7277],
-                ["RED TOADSTOOL LED NIGHT LIGHT", 4407],
-                ["ROUND SNACK BOXES ,SET4, WOODLAND", 3643],
-                ["REGENCY CAKESTAND 3 TIER", 3493],
-                ["RED/WHITE DOT MINI CASES", 3303],
-              ],
-            },
-            Australia: {
-              r: [
-                271, 0, 1030, 429, 631, 1313, 3215, 631, 176, 786, 2979, 18236, 965, 9018, 14695,
-                17224, 422, 13638, 25188, 4964, 22489, 5107, 17151, 7243, 0,
-              ],
-              o: [2, 0, 3, 2, 2, 4, 3, 2, 1, 2, 8, 4, 3, 9, 5, 3, 1, 4, 4, 7, 2, 8, 4, 6, 0],
-              p: [
-                ["RABBIT NIGHT LIGHT", 3376],
-                ["REGENCY CAKESTAND 3 TIER", 2931],
-                ["RED TOADSTOOL LED NIGHT LIGHT", 2464],
-                ["DOLLY GIRL LUNCH BOX", 2182],
-                ["RED SPOTTY ROUND CAKE TINS", 2110],
-              ],
-            },
-            Spain: {
-              r: [
-                7754, 2121, 442, 1448, 722, 2373, 2296, 1079, 1091, 3266, 13566, 5902, 1704, 9694,
-                1722, 4775, 1646, 2698, 2717, 7117, 2894, 4461, 7965, 8025, 288,
-              ],
-              o: [5, 4, 3, 6, 2, 5, 2, 3, 4, 6, 9, 7, 4, 8, 4, 8, 3, 4, 8, 9, 9, 8, 8, 13, 2],
-              p: [
-                ["PINK 3 PIECE MINI DOTS CUTLERY SET", 6154],
-                ["BLUE 3 PIECE MINI DOTS CUTLERY SET", 5868],
-                ["LOVE GARLAND PAINTED ZINC", 2621],
-                ["REGENCY CAKESTAND 3 TIER", 2521],
-                ["WOODEN HAPPY BIRTHDAY GARLAND", 2372],
-              ],
-            },
-            Switzerland: {
-              r: [
-                469, 0, 398, 832, 1820, 9745, 2362, 570, 1898, 2274, 8150, 12441, 1225, 4031, 2375,
-                1590, 1757, 3450, 7544, 3511, 4890, 7525, 7251, 7917, 0,
-              ],
-              o: [1, 0, 1, 3, 2, 5, 2, 3, 3, 4, 6, 5, 2, 3, 5, 3, 4, 3, 4, 6, 3, 5, 7, 5, 0],
-              p: [
-                ["ROUND SNACK BOXES SET OF4 WOODLAND", 1987],
-                ["PLASTERS IN TIN WOODLAND ANIMALS", 1354],
-                ["PLASTERS IN TIN SPACEBOY", 1051],
-                ["DOOR MAT RED SPOT", 969],
-                ["REGENCY CAKESTAND 3 TIER", 937],
-              ],
-            },
-            Sweden: {
-              r: [
-                285, 1582, 8163, 1334, 15868, 3557, 874, 2391, 2313, 2820, 8769, 1534, 3834, 3286,
-                470, 4681, 649, 2642, 676, 6692, 1150, 4517, 5671, 2322, 238,
-              ],
-              o: [1, 3, 7, 6, 14, 10, 2, 2, 3, 4, 8, 5, 2, 2, 1, 3, 2, 3, 3, 3, 4, 3, 2, 5, 1],
-              p: [
-                ["MINI PAINT SET VINTAGE", 2761],
-                ["SET/3 RUSSIAN DOLL STACKING TINS", 2643],
-                ["SET OF 72 RETRO SPOT PAPER  DOILIES", 2279],
-                ["LUNCH BAG SUKI  DESIGN", 1885],
-                ["SET OF 3 CAKE TINS PANTRY DESIGN", 1767],
-              ],
-            },
-            Denmark: {
-              r: [
-                1366, 7871, 19810, 7595, 748, 0, 2624, 556, 2553, 1725, 323, 4042, 1138, 0, 363,
-                3979, 0, 480, 3063, 358, 195, 4510, 1275, 2700, 151,
-              ],
-              o: [2, 2, 2, 2, 1, 0, 4, 1, 3, 3, 1, 3, 1, 0, 1, 1, 0, 1, 3, 1, 1, 3, 3, 2, 1],
-              p: [
-                ["SMALL FAIRY CAKE FRIDGE MAGNETS", 6468],
-                ["BLACK AND WHITE PAISLEY FLOWER MUG", 2516],
-                ["SET/6 WOODLAND PAPER PLATES", 1296],
-                ["SET/6 STRAWBERRY PAPER CUPS", 1296],
-                ["SET/6 WOODLAND PAPER CUPS", 1274],
-              ],
-            },
-          },
-          s: [
-            ["Champions", 1463, 11760229, 17, 10.0],
-            ["Loyal", 519, 1681921, 93, 7.0],
-            ["Lost", 1982, 1179706, 421, 1.0],
-            ["Loyal at risk", 359, 1036347, 337, 6.0],
-            ["Recent", 878, 870441, 24, 2.0],
-            ["Needs attention", 651, 539924, 97, 2.0],
-          ],
-        },
+      const D = window.RETAIL_DATA,
         $ = (i) => document.getElementById(i),
-        all = "كل الدول";
+        all = "All countries";
       let C = all,
         Y = "all",
         M = "r",
@@ -688,6 +481,17 @@
           home: "الرئيسية",
           dash: "الداشبورد",
           cust: "العملاء",
+          returns: "المرتجعات",
+          returns_note: "إجمالي المبيعات هو الأساس. تخصيص المرتجعات للمبيعات السابقة استنتاجي وليس رابطًا مؤكدًا.",
+          gross_sales: "إجمالي المبيعات",
+          total_returns: "إجمالي المرتجعات",
+          allocated_returns: "مرتجعات مخصصة (استنتاجية)",
+          unallocated_returns: "مرتجعات غير مخصصة",
+          estimated_revenue: "الإيراد التقديري بعد التخصيص",
+          return_classes: "تصنيفات المرتجعات",
+          return_lines: "سطر",
+          allocated: "المخصص",
+          unallocated: "غير المخصص",
           about: "عن المشروع",
           faqn: "أسئلة شائعة عن طريقة تنفيذ المشروع. اضغط على أي سؤال.",
           title: "تحليل متجر أونلاين بريطاني",
@@ -714,6 +518,17 @@
           home: "Home",
           dash: "Dashboard",
           cust: "Customers",
+          returns: "Returns",
+          returns_note: "Gross Sales is the primary basis. Return-to-sale allocations are inferred, not confirmed links.",
+          gross_sales: "Gross Sales",
+          total_returns: "Total product returns",
+          allocated_returns: "Allocated returns (inferred)",
+          unallocated_returns: "Unallocated returns",
+          estimated_revenue: "Estimated revenue after allocation",
+          return_classes: "Return match classes",
+          return_lines: "lines",
+          allocated: "Allocated",
+          unallocated: "Unallocated",
           about: "About",
           faqn: "Common questions about how the project was built. Tap any question.",
           title: "UK Online Retail Analysis",
@@ -749,7 +564,7 @@
           ],
           [
             "نضفت البيانات إزاي؟",
-            "شيلت التكرار والأسطر اللي مش منتجات، وفصلت المرتجعات، وحسبت Revenue = Quantity × Price. فضل 1,003,214 سطر.",
+            "شيلت التكرارات والأسطر غير الخاصة بالمنتجات، وحسبت Gross Sales = Quantity × Price. المرتجعات بتتعرض منفصلة وتخصيصها للمبيعات السابقة استنتاجي. فضل 1,003,214 سطر مبيعات.",
           ],
           [
             "استخدمت إيه في التحليل؟",
@@ -757,7 +572,7 @@
           ],
           [
             "أهم النتايج إيه؟",
-            "بريطانيا 85.5% من الإيراد. Champions جابوا 68.9% من إيراد العملاء المعروفين. الإيراد زاد حوالي 2.5% بين فترتين 12 شهر.",
+            "بريطانيا تمثل 85.5% من Gross Sales. شريحة Champions تمثل 68.7% من إيراد العملاء المعروفين. نمو Gross Sales المقارن 2.52%.",
           ],
           [
             "إيه حدود المشروع والخطوة الجاية؟",
@@ -775,7 +590,7 @@
           ],
           [
             "How was the data cleaned?",
-            "Removed duplicates and non-product lines, separated returns, computed Revenue = Quantity × Price. 1,003,214 rows remain.",
+            "Removed exact duplicates and non-product lines, computed Gross Sales = Quantity × Price, and report returns separately because sale-return links are inferred. 1,003,214 sale lines remain.",
           ],
           [
             "What was used for analysis?",
@@ -783,7 +598,7 @@
           ],
           [
             "What are the main findings?",
-            "The UK is 85.5% of revenue. Champions bring 68.9% of identified-customer revenue. Revenue grew about 2.5% between two 12-month periods.",
+            "The UK contributes 85.5% of Gross Sales. Champions contribute 68.7% of identified-customer gross revenue. Comparable Gross Sales growth is 2.52%.",
           ],
           [
             "What are the limits and next step?",
@@ -847,9 +662,15 @@
         $("seg").textContent =
           `${s[0]}: ${s[1].toLocaleString("en")} ${x.cu} · £${(s[2] / 1e6).toFixed(2)}M · ${x.rec}: ${s[3]} · ${x.fr}: ${s[4]}`;
       }
+      function returnsPage() {
+        const r = D.returns, x = X[L];
+        const items = [[x.gross_sales,r.gross_sales],[x.total_returns,r.total_product_returns],[x.allocated_returns,r.allocated_returns_inferred],[x.unallocated_returns,r.unallocated_returns],[x.estimated_revenue,r.estimated_revenue_after_allocated_returns]];
+        $("returns-kpis").innerHTML = items.map(([label,value]) => `<div class="card">${label}<b><bdi>${fmt(value,"r")}</bdi></b></div>`).join("");
+        $("return-classes").innerHTML = r.classes.map(([name,count,value,allocated,unallocated]) => `<div class="row"><span><bdi>${esc(name)}</bdi><bdi>${count.toLocaleString("en")} ${x.return_lines} · ${fmt(value,"r")}</bdi></span><p>${x.allocated}: ${fmt(allocated,"r")} · ${x.unallocated}: ${fmt(unallocated,"r")}</p></div>`).join("");
+      }
       function route() {
         const h = location.hash.slice(1),
-          p = ["dashboard", "customers", "about"].includes(h) ? h : "home";
+          p = ["dashboard", "customers", "returns", "about"].includes(h) ? h : "home";
         document.querySelectorAll(".page").forEach((e) => (e.hidden = e.id !== "p-" + p));
         document
           .querySelectorAll("nav a")
@@ -869,10 +690,11 @@
           (a, i) =>
             `<details ${i ? "" : "open"}><summary>${a[0]}</summary><p>${a[1]}</p></details>`,
         ).join("");
-        $("country").options[0].text = L == "ar" ? all : "All countries";
+        $("country").options[0].text = L == "ar" ? "كل الدول" : "All countries";
         draw();
         home();
         segs();
+        returnsPage();
       }
       $("country").innerHTML = Object.keys(D.c)
         .map((k) => `<option value="${k}">${k}</option>`)
