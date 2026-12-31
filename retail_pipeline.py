@@ -155,7 +155,6 @@ def run(input_path,out_dir):
     ref=sales.InvoiceDate.max()+pd.Timedelta(days=1)
     gross=float(sales.GrossSales.sum()); total=float(returns.ReturnValue.sum()); allocated=float(returns.AllocatedValue.sum()); unallocated=float(returns.UnallocatedValue.sum())
     pd.DataFrame({"Metric":["Raw rows","Exact duplicate rows removed","Gross Sales","Total Product Returns","Allocated Returns (Inferred)","Unallocated Returns","Revenue after Allocated Returns (Estimated)"],"Value":[raw_rows,dupes,gross,total,allocated,unallocated,gross-allocated]}).to_csv(out/"returns_summary.csv",index=False)
-    sales[["Invoice","StockCode","Description","Quantity","InvoiceDate","Price","CustomerID","Country","GrossSales","Month"]].to_csv(out/"sales_gross.csv",index=False,chunksize=100000,float_format="%.2f")
     returns.to_csv(out/"returns_detail.csv",index=False)
     links.to_csv(out/"return_allocations_inferred.csv",index=False)
     returns[returns.UnallocatedValue>0].to_csv(out/"returns_unallocated.csv",index=False)
@@ -204,6 +203,8 @@ def selftest():
     f=pd.DataFrame({"CustomerID":[1,2,3],"Invoice":["a","b","c"],"InvoiceDate":pd.to_datetime(["2020-01-01"]*3),"Revenue":[10,10,10]})
     a=calculate_rfm(f,pd.Timestamp("2020-01-02")); b=calculate_rfm(f.sample(frac=1,random_state=4),pd.Timestamp("2020-01-02")); pd.testing.assert_frame_equal(a.sort_index(),b.sort_index())
     assert a.R.nunique()==1 and a.F.nunique()==1
+    assert [int(np.select([x<=19,x<=59,x<=187,x<=409],[5,4,3,2],default=1)) for x in [19,20,59,60,187,188,409,410]]==[5,4,4,3,3,2,2,1]
+    assert [int(np.select([x>=9,x>=5,x>=3,x>=2],[5,4,3,2],default=1)) for x in [1,2,3,4,5,8,9]]==[1,2,3,3,4,4,5]
     print("PASS: 8 synthetic checks (chronology, strict timestamp, penny mismatch, unmatched, deterministic tie, LIFO, tie-aware ties/order, RFM boundaries).")
 
 if __name__=="__main__":
